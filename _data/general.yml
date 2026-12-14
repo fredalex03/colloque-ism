@@ -1,24 +1,24 @@
-edition: "XXIXe"
+edition: XXIXe
+edition_en: 29th
 annee: 2027
-universite: "Université hôte (à confirmer)"
-lieu: "Pavillon et salle à confirmer"
-date_debut: ""
-date_fin: ""
-couleur: "bleu"
-presentation: |
-  Le colloque panquébécois des étudiants de l'Institut des sciences mathématiques (ISM)
-  réunit chaque année les étudiantes et étudiants en mathématiques et en statistique
-  des universités du Québec. C'est l'occasion de présenter ses travaux, de découvrir
+universite: Université de Montréal
+universite_en: Université de Montréal
+lieu: Pavillon et salle à confirmer
+lieu_en: Building and room to be confirmed
+couleur: bleu
+presentation: >
+  Le colloque panquébécois des étudiants de l'Institut des sciences
+  mathématiques (ISM)
+
+  réunit chaque année les étudiantes et étudiants en mathématiques et en
+  statistique
+
+  des universités du Québec. C'est l'occasion de présenter ses travaux, de
+  découvrir
+
   ceux des autres et de se rencontrer.
-annonce: ""
-lien_inscription: ""
-lien_resume: ""
-date_limite: ""
-courriel: ""
-programme_pdf: ""
-resumes_pdf: ""
-edition_en: "29th"
-universite_en: "Host university (to be confirmed)"
-lieu_en: "Building and room to be confirmed"
-presentation_en: "The Quebec-wide graduate student colloquium of the Institut des sciences mathématiques (ISM) brings together mathematics and statistics students from Quebec universities every year. It is a chance to present your work, discover what others are doing and meet one another."
-annonce_en: ""
+presentation_en: >-
+  The Quebec-wide graduate student colloquium of the Institut des sciences
+  mathématiques (ISM) brings together mathematics and statistics students from
+  Quebec universities every year. It is a chance to present your work, discover
+  what others are doing and meet one another.
