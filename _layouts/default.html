@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | Colloque de l'ISM {{ site.data.general.annee }}</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body class="{{ site.data.general.couleur | default: 'bleu' | escape }}">
+{% assign g = site.data.general %}
+<div class="barre">
+  <a class="marque" href="{{ '/' | relative_url }}">Colloque ISM {{ g.annee }}</a>
+  <nav>
+  {% assign menu = "Accueil:/,Horaire:/horaire.html,Conférenciers:/conferenciers.html,Inscription:/inscription.html,Infos pratiques:/infos.html,Comité:/comite.html,Éditions passées:/archives.html" | split: "," %}
+  {% for item in menu %}{% assign p = item | split: ":" %}<a href="{{ p[1] | relative_url }}"{% if page.url == p[1] %} aria-current="page"{% endif %}>{{ p[0] }}</a>{% endfor %}
+  </nav>
+</div>
+<header class="{% if page.url == '/' %}grand{% else %}petit{% endif %}">
+  <div class="boite">
+  {% if page.url == '/' %}
+    <p class="surtitre">Institut des sciences mathématiques</p>
+    <h1>{{ g.edition | escape }} Colloque panquébécois des étudiantes et étudiants</h1>
+    <p class="quand">{% if g.date_debut and g.date_debut != "" %}{% include date.html d=g.date_debut %}{% if g.date_fin and g.date_fin != "" %} au {% include date.html d=g.date_fin %}{% endif %}{% else %}Dates à venir ({{ g.annee }}){% endif %} · {{ g.universite | escape }}</p>
+    <p><a class="bouton clair" href="{{ '/inscription.html' | relative_url }}">S'inscrire</a> <a class="bouton contour" href="{{ '/horaire.html' | relative_url }}">Voir l'horaire</a></p>
+  {% else %}
+    <h1>{{ page.title }}</h1>
+  {% endif %}
+  </div>
+</header>
+<main>
+  {{ content }}
+</main>
+<footer>
+  Colloque panquébécois des étudiants de l'ISM
+  {% if g.courriel and g.courriel != "" %}· <a href="mailto:{{ g.courriel | escape }}">{{ g.courriel | escape }}</a>{% endif %}
+</footer>
+</body>
+</html>

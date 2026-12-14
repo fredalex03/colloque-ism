@@ -1,0 +1,7 @@
+title: Colloque panquébécois des étudiants de l'ISM
+lang: fr
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - apercu

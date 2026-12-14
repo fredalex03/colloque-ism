@@ -1,0 +1,11 @@
+- titre: "Jour 1"
+  date: ""
+  activites:
+    - heure: "9 h 00"
+      titre: "Accueil"
+      personne: ""
+      salle: ""
+    - heure: "9 h 30"
+      titre: "Présentations étudiantes"
+      personne: ""
+      salle: ""

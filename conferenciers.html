@@ -1,0 +1,16 @@
+---
+layout: default
+title: Conférenciers invités
+---
+{% for c in site.data.conferenciers %}
+<article class="personne">
+  {% if c.photo and c.photo != "" %}<img src="{{ c.photo | relative_url }}" alt="{{ c.nom | escape }}">{% endif %}
+  <div>
+    <h3>{{ c.nom | escape }}</h3>
+    <p class="discret">{{ c.affiliation | escape }}</p>
+    {% if c.titre and c.titre != "" %}<p><strong>{{ c.titre | escape }}</strong></p>{% endif %}
+    {{ c.resume | markdownify }}
+  </div>
+</article>
+{% else %}<p>Les conférenciers seront annoncés prochainement.</p>
+{% endfor %}

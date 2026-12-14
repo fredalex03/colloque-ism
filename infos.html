@@ -1,0 +1,9 @@
+---
+layout: default
+title: Infos pratiques
+---
+{% for s in site.data.infos %}
+<h3>{{ s.titre | escape }}</h3>
+{{ s.texte | markdownify }}
+{% else %}<p>À venir.</p>
+{% endfor %}
