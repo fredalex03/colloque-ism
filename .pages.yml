@@ -15,9 +15,12 @@ content:
     path: _data/general.yml
     fields:
       - { name: edition, label: "Numéro de l'édition (ex. XXIXe)", type: string }
+      - { name: edition_en, label: "Numéro de l'édition (ex. XXIXe) (anglais)", type: string }
       - { name: annee, label: Année, type: number }
       - { name: universite, label: Université hôte, type: string }
+      - { name: universite_en, label: "Université hôte (anglais)", type: string }
       - { name: lieu, label: Pavillon et salle, type: string }
+      - { name: lieu_en, label: "Pavillon et salle (anglais)", type: string }
       - { name: date_debut, label: Premier jour, type: date }
       - { name: date_fin, label: Dernier jour, type: date }
       - name: couleur
@@ -26,7 +29,9 @@ content:
         options:
           values: [bleu, vert, bordeaux, violet]
       - { name: presentation, label: "Texte d'accueil", type: text }
+      - { name: presentation_en, label: "Texte d'accueil (anglais)", type: text }
       - { name: annonce, label: "Annonce en évidence (vide = aucune)", type: string }
+      - { name: annonce_en, label: "Annonce en évidence (vide = aucune) (anglais)", type: string }
       - { name: lien_inscription, label: "Lien du formulaire d'inscription", type: string }
       - { name: lien_resume, label: Lien du formulaire de résumés, type: string }
       - { name: date_limite, label: "Date limite d'inscription", type: date }
@@ -47,6 +52,7 @@ content:
     list: true
     fields:
       - { name: titre, label: "Titre de la journée", type: string }
+      - { name: titre_en, label: "Titre de la journée (anglais)", type: string }
       - { name: date, label: Date, type: date }
       - name: activites
         label: Activités
@@ -55,6 +61,7 @@ content:
         fields:
           - { name: heure, label: Heure, type: string }
           - { name: titre, label: Titre, type: string }
+          - { name: titre_en, label: "Titre (anglais)", type: string }
           - { name: personne, label: Personne, type: string }
           - { name: salle, label: Salle, type: string }
 
@@ -71,7 +78,9 @@ content:
         type: image
         options: { media: images }
       - { name: titre, label: Titre de la conférence, type: string }
+      - { name: titre_en, label: "Titre de la conférence (anglais)", type: string }
       - { name: resume, label: Résumé, type: text }
+      - { name: resume_en, label: "Résumé (anglais)", type: text }
 
   - name: infos
     label: 4. Infos pratiques
@@ -80,7 +89,9 @@ content:
     list: true
     fields:
       - { name: titre, label: Titre, type: string }
+      - { name: titre_en, label: "Titre (anglais)", type: string }
       - { name: texte, label: Texte, type: text }
+      - { name: texte_en, label: "Texte (anglais)", type: text }
 
   - name: comite
     label: 5. Comité organisateur
@@ -91,6 +102,7 @@ content:
       - { name: nom, label: Nom, type: string }
       - { name: affiliation, label: Université, type: string }
       - { name: role, label: Rôle, type: string }
+      - { name: role_en, label: "Rôle (anglais)", type: string }
 
   - name: archives
     label: 6. Éditions passées
@@ -99,5 +111,7 @@ content:
     list: true
     fields:
       - { name: nom, label: Nom, type: string }
+      - { name: nom_en, label: "Nom (anglais)", type: string }
       - { name: lieu, label: Université, type: string }
+      - { name: lieu_en, label: "Université (anglais)", type: string }
       - { name: lien, label: Lien, type: string }

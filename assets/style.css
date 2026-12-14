@@ -44,3 +44,4 @@ td:last-child { border-right:1px solid #e6e9ef; border-radius:0 8px 8px 0; color
 footer { background:#131a29; color:#c3c9d6; font-size:.9rem; text-align:center; padding:2rem 1.25rem; }
 footer a { color:#fff; }
 @media (max-width:700px) { header { background:linear-gradient(125deg,var(--accent),var(--accent2)); } header.grand { padding:3rem 0; } }
+nav a.langue { border:1px solid var(--accent2); color:var(--accent2); font-weight:600; margin-left:.5rem; }

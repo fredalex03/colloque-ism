@@ -1,9 +1,0 @@
----
-layout: default
-title: Inscription
----
-{% assign g = site.data.general %}
-{% if g.date_limite and g.date_limite != "" %}<p><strong>Date limite :</strong> {% include date.html d=g.date_limite %}</p>{% endif %}
-{% if g.lien_inscription and g.lien_inscription != "" %}<p><a class="bouton" href="{{ g.lien_inscription | escape }}">Formulaire d'inscription</a></p>
-{% else %}<p>Les inscriptions ne sont pas encore ouvertes.</p>{% endif %}
-{% if g.lien_resume and g.lien_resume != "" %}<p><a class="bouton" href="{{ g.lien_resume | escape }}">Soumettre un résumé</a></p>{% endif %}

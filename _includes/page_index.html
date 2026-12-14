@@ -1,0 +1,10 @@
+{% assign t = site.data.ui[page.lang] %}
+{% assign g = site.data.general %}
+{% if g.annonce and g.annonce != "" %}<p class="annonce">{% include t.html o=g k="annonce" %}</p>{% endif %}
+<h2>{{ t.apropos }}</h2>
+<div class="intro">{% include t.html o=g k="presentation" md=true %}</div>
+<div class="cartes">
+  <div class="carte"><h3>{{ t.quand }}</h3><p>{% if g.date_debut and g.date_debut != "" %}{% include date.html d=g.date_debut %}{% if g.date_fin and g.date_fin != "" %} {{ t.au }} {% include date.html d=g.date_fin %}{% endif %}{% else %}À venir ({{ g.annee }}){% endif %}</p></div>
+  <div class="carte"><h3>{{ t.ou }}</h3><p>{% include t.html o=g k="universite" %}<br>{% include t.html o=g k="lieu" %}</p></div>
+  <div class="carte"><h3>{{ t.inscription }}</h3><p>{% if g.date_limite and g.date_limite != "" %}{{ t.jusquau }} {% include date.html d=g.date_limite %}{% else %}{{ t.limite_avenir }}{% endif %}</p></div>
+</div>

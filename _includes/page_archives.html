@@ -1,0 +1,5 @@
+{% assign t = site.data.ui[page.lang] %}
+<ul>
+{% for a in site.data.archives %}<li>{% if a.lien and a.lien != "" %}<a href="{{ a.lien | escape }}">{% include t.html o=a k="nom" %}</a>{% else %}{% include t.html o=a k="nom" %}{% endif %}, {% include t.html o=a k="lieu" %}</li>
+{% endfor %}
+</ul>

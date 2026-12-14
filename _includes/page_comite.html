@@ -1,0 +1,6 @@
+{% assign t = site.data.ui[page.lang] %}
+<ul>
+{% for m in site.data.comite %}<li><strong>{{ m.nom | escape }}</strong>{% if m.affiliation and m.affiliation != "" %}, {{ m.affiliation | escape }}{% endif %}{% if m.role and m.role != "" %} ({% include t.html o=m k="role" %}){% endif %}</li>
+{% else %}<li>{{ t.avenir }}.</li>
+{% endfor %}
+</ul>

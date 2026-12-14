@@ -1,8 +1,0 @@
----
-layout: default
-title: Éditions passées
----
-<ul>
-{% for a in site.data.archives %}<li>{% if a.lien and a.lien != "" %}<a href="{{ a.lien | escape }}">{{ a.nom | escape }}</a>{% else %}{{ a.nom | escape }}{% endif %}, {{ a.lieu | escape }}</li>
-{% endfor %}
-</ul>

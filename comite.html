@@ -1,9 +1,0 @@
----
-layout: default
-title: Comité organisateur
----
-<ul>
-{% for m in site.data.comite %}<li><strong>{{ m.nom | escape }}</strong>{% if m.affiliation and m.affiliation != "" %}, {{ m.affiliation | escape }}{% endif %}{% if m.role and m.role != "" %} ({{ m.role | escape }}){% endif %}</li>
-{% else %}<li>À venir.</li>
-{% endfor %}
-</ul>

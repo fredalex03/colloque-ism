@@ -1,0 +1,6 @@
+{% assign t = site.data.ui[page.lang] %}
+{% for s in site.data.infos %}
+<h3>{% include t.html o=s k="titre" %}</h3>
+{% include t.html o=s k="texte" md=true %}
+{% else %}<p>{{ t.avenir }}.</p>
+{% endfor %}

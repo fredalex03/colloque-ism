@@ -1,0 +1,1 @@
+{%- assign k_en = include.k | append: "_en" -%}{%- assign v = include.o[include.k] -%}{%- if page.lang == "en" -%}{%- assign v = include.o[k_en] | default: v -%}{%- endif -%}{%- if include.md %}{{ v | markdownify }}{% else %}{{ v | escape }}{% endif -%}

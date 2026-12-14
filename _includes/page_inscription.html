@@ -1,0 +1,6 @@
+{% assign t = site.data.ui[page.lang] %}
+{% assign g = site.data.general %}
+{% if g.date_limite and g.date_limite != "" %}<p><strong>{{ t.limite }}:</strong> {% include date.html d=g.date_limite %}</p>{% endif %}
+{% if g.lien_inscription and g.lien_inscription != "" %}<p><a class="bouton" href="{{ g.lien_inscription | escape }}">{{ t.formulaire }}</a></p>
+{% else %}<p>{{ t.pas_ouvert }}</p>{% endif %}
+{% if g.lien_resume and g.lien_resume != "" %}<p><a class="bouton" href="{{ g.lien_resume | escape }}">{{ t.soumettre }}</a></p>{% endif %}

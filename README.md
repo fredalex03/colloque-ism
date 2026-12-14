@@ -6,6 +6,10 @@
 2. Choisir une rubrique à gauche, remplir le formulaire, cliquer sur **Save**.
 3. Attendre quelques minutes, puis rafraîchir le site.
 
+Le site existe en français (`/fr/`) et en anglais (`/en/`). Les champs marqués
+« (anglais) » alimentent la version anglaise ; s'ils sont vides, le texte français
+y est affiché.
+
 Ne pas modifier les autres fichiers du dépôt.
 
 ## Chaque année, dans l'ordre

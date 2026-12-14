@@ -1,29 +1,34 @@
 <!doctype html>
-<html lang="{{ site.lang }}">
+<html lang="{{ page.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title }} | Colloque de l'ISM {{ site.data.general.annee }}</title>
+  <title>{{ page.title }} | {{ site.data.ui[page.lang].court }} {{ site.data.general.annee }}</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body class="{{ site.data.general.couleur | default: 'bleu' | escape }}">
 {% assign g = site.data.general %}
+{% assign t = site.data.ui[page.lang] %}
+{% assign base = '/' | append: page.lang | append: '/' %}
+{% assign accueil = false %}{% if page.url == base %}{% assign accueil = true %}{% endif %}
+{% if page.lang == 'fr' %}{% assign autre = 'en' %}{% else %}{% assign autre = 'fr' %}{% endif %}
 <div class="barre">
-  <a class="marque" href="{{ '/' | relative_url }}">Colloque ISM {{ g.annee }}</a>
+  <a class="marque" href="{{ base | relative_url }}">{{ t.court }} {{ g.annee }}</a>
   <nav>
-  {% assign menu = "Accueil:/,Horaire:/horaire.html,Conférenciers:/conferenciers.html,Inscription:/inscription.html,Infos pratiques:/infos.html,Comité:/comite.html,Éditions passées:/archives.html" | split: "," %}
-  {% for item in menu %}{% assign p = item | split: ":" %}<a href="{{ p[1] | relative_url }}"{% if page.url == p[1] %} aria-current="page"{% endif %}>{{ p[0] }}</a>{% endfor %}
+  {% assign cles = "accueil,horaire,conferenciers,inscription,infos,comite,archives" | split: "," %}
+  {% for c in cles %}{% if c == 'accueil' %}{% assign u = base %}{% else %}{% assign u = base | append: c | append: '.html' %}{% endif %}<a href="{{ u | relative_url }}"{% if page.url == u %} aria-current="page"{% endif %}>{{ t[c] }}</a>{% endfor %}
+  <a class="langue" lang="{{ autre }}" href="{{ page.url | replace_first: base, '/LANG/' | replace_first: 'LANG', autre | relative_url }}">{{ t.autre }}</a>
   </nav>
 </div>
-<header class="{% if page.url == '/' %}grand{% else %}petit{% endif %}">
+<header class="{% if accueil %}grand{% else %}petit{% endif %}">
   <div class="boite">
-  {% if page.url == '/' %}
-    <p class="surtitre">Institut des sciences mathématiques</p>
-    <h1>{{ g.edition | escape }} Colloque panquébécois des étudiantes et étudiants</h1>
-    <p class="quand">{% if g.date_debut and g.date_debut != "" %}{% include date.html d=g.date_debut %}{% if g.date_fin and g.date_fin != "" %} au {% include date.html d=g.date_fin %}{% endif %}{% else %}Dates à venir ({{ g.annee }}){% endif %} · {{ g.universite | escape }}</p>
-    <p><a class="bouton clair" href="{{ '/inscription.html' | relative_url }}">S'inscrire</a> <a class="bouton contour" href="{{ '/horaire.html' | relative_url }}">Voir l'horaire</a></p>
+  {% if accueil %}
+    <p class="surtitre">{{ t.institut }}</p>
+    <h1>{% if page.lang == 'en' %}{{ g.edition_en | default: g.edition | escape }}{% else %}{{ g.edition | escape }}{% endif %} {{ t.colloque }}</h1>
+    <p class="quand">{% if g.date_debut and g.date_debut != "" %}{% include date.html d=g.date_debut %}{% if g.date_fin and g.date_fin != "" %} {{ t.au }} {% include date.html d=g.date_fin %}{% endif %}{% else %}{{ t.dates }} ({{ g.annee }}){% endif %} · {% include t.html o=g k="universite" %}</p>
+    <p><a class="bouton clair" href="{{ base | append: 'inscription.html' | relative_url }}">{{ t.inscrire }}</a> <a class="bouton contour" href="{{ base | append: 'horaire.html' | relative_url }}">{{ t.voir }}</a></p>
   {% else %}
     <h1>{{ page.title }}</h1>
   {% endif %}
@@ -33,7 +38,7 @@
   {{ content }}
 </main>
 <footer>
-  Colloque panquébécois des étudiants de l'ISM
+  {{ t.colloque }}, ISM
   {% if g.courriel and g.courriel != "" %}· <a href="mailto:{{ g.courriel | escape }}">{{ g.courriel | escape }}</a>{% endif %}
 </footer>
 </body>
