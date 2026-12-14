@@ -45,3 +45,9 @@ footer { background:#131a29; color:#c3c9d6; font-size:.9rem; text-align:center; 
 footer a { color:#fff; }
 @media (max-width:700px) { header { background:linear-gradient(125deg,var(--accent),var(--accent2)); } header.grand { padding:3rem 0; } }
 nav a.langue { border:1px solid var(--accent2); color:var(--accent2); font-weight:600; margin-left:.5rem; }
+.paralleles { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:1rem; }
+.seance .discret { margin:0; }
+table td:last-child { color:inherit; }
+.resume { background:#fff; border:1px solid #e6e9ef; border-radius:14px; padding:1.2rem 1.5rem; margin-bottom:1rem; scroll-margin-top:1rem; }
+.resume:target { border-color:var(--accent2); box-shadow:0 0 0 3px var(--pale); }
+.resume h4 { font:600 1.15rem Fraunces,Georgia,serif; margin:0 0 .2rem; }

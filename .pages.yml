@@ -60,10 +60,13 @@ content:
         list: true
         fields:
           - { name: heure, label: Heure, type: string }
-          - { name: titre, label: Titre, type: string }
+          - { name: titre, label: "Titre (activité ou présentation)", type: string }
           - { name: titre_en, label: "Titre (anglais)", type: string }
-          - { name: personne, label: Personne, type: string }
+          - { name: personne, label: Nom de la personne, type: string }
+          - { name: affiliation, label: Université, type: string }
           - { name: salle, label: Salle, type: string }
+          - { name: resume, label: "Résumé (rend le titre cliquable ; LaTeX entre $...$)", type: text }
+          - { name: resume_en, label: "Résumé (anglais)", type: text }
 
   - name: conferenciers
     label: 3. Conférenciers invités

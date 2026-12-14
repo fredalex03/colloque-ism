@@ -1,4 +1,6 @@
 fr:
+  retour: "Retour à l'horaire"
+  titre_resumes: "Résumés"
   court: "Colloque ISM"
   institut: "Institut des sciences mathématiques"
   colloque: "Colloque panquébécois des étudiantes et étudiants"
@@ -29,6 +31,8 @@ fr:
   soumettre: "Soumettre un résumé"
   autre: "English"
 en:
+  retour: "Back to the schedule"
+  titre_resumes: "Abstracts"
   court: "ISM Colloquium"
   institut: "Institut des sciences mathématiques"
   colloque: "Quebec-wide Graduate Student Colloquium"

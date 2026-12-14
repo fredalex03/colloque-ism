@@ -12,6 +12,13 @@ y est affiché.
 
 Ne pas modifier les autres fichiers du dépôt.
 
+## Ajouter une présentation
+
+Pages CMS > **Horaire** > choisir la journée > **Activités** > ajouter une entrée.
+Remplir l'heure, le titre, le nom et le résumé. Des entrées avec exactement la
+même heure s'affichent côte à côte (séances parallèles). Les entrées s'affichent
+dans l'ordre de la liste.
+
 ## Chaque année, dans l'ordre
 
 - [ ] Ajouter l'édition qui se termine dans **Éditions passées**

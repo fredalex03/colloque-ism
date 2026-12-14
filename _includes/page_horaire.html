@@ -3,13 +3,52 @@
 {% if g.programme_pdf and g.programme_pdf != "" %}<p><a href="{{ g.programme_pdf | relative_url }}">{{ t.programme }}</a></p>{% endif %}
 {% if g.resumes_pdf and g.resumes_pdf != "" %}<p><a href="{{ g.resumes_pdf | relative_url }}">{{ t.resumes }}</a></p>{% endif %}
 {% for jour in site.data.horaire %}
+{% assign j = forloop.index %}
 <h3>{% include t.html o=jour k="titre" %}{% if jour.date and jour.date != "" %}, {% include date.html d=jour.date %}{% endif %}</h3>
+{% assign blocs = jour.activites | group_by: "heure" %}
 <table>
-  {% for a in jour.activites %}
-  <tr><th scope="row">{{ a.heure | escape }}</th>
-      <td><strong>{% include t.html o=a k="titre" %}</strong>{% if a.personne and a.personne != "" %}<br>{{ a.personne | escape }}{% endif %}</td>
-      <td>{{ a.salle | escape }}</td></tr>
+  {% for bloc in blocs %}
+  {% assign b = forloop.index %}
+  <tr><th scope="row">{{ bloc.name | escape }}</th>
+    <td><div class="paralleles">
+    {% for a in bloc.items %}
+      {% assign id = "p" | append: j | append: "-" | append: b | append: "-" | append: forloop.index %}
+      <div class="seance" id="h-{{ id }}">
+        {% if a.personne and a.personne != "" %}<span class="discret">{{ a.personne | escape }}</span><br>{% endif %}
+        <strong>{% if a.resume and a.resume != "" %}<a href="#{{ id }}">{% include t.html o=a k="titre" %}</a>{% else %}{% include t.html o=a k="titre" %}{% endif %}</strong>
+        {% if a.salle and a.salle != "" %}<br><span class="discret">{{ a.salle | escape }}</span>{% endif %}
+      </div>
+    {% endfor %}
+    </div></td></tr>
   {% endfor %}
 </table>
 {% else %}<p>{{ t.horaire_bientot }}</p>
 {% endfor %}
+
+{% capture liste %}
+{% for jour in site.data.horaire %}
+  {% assign j = forloop.index %}
+  {% assign blocs = jour.activites | group_by: "heure" %}
+  {% for bloc in blocs %}
+    {% assign b = forloop.index %}
+    {% for a in bloc.items %}
+      {% if a.resume and a.resume != "" %}
+      {% assign id = "p" | append: j | append: "-" | append: b | append: "-" | append: forloop.index %}
+      {% assign texte = a.resume %}{% if page.lang == "en" %}{% assign texte = a.resume_en | default: a.resume %}{% endif %}
+      <article class="resume" id="{{ id }}">
+        <h4>{% include t.html o=a k="titre" %}</h4>
+        <p class="discret">{{ a.personne | escape }}{% if a.affiliation and a.affiliation != "" %}, {{ a.affiliation | escape }}{% endif %} · {% include t.html o=jour k="titre" %}, {{ a.heure | escape }}</p>
+        <p>{{ texte | escape | newline_to_br }}</p>
+        <p><a href="#h-{{ id }}">↑ {{ t.retour }}</a></p>
+      </article>
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+{% endfor %}
+{% endcapture %}
+{% if liste contains "<article" %}
+<h2>{{ t.titre_resumes }}</h2>
+{{ liste }}
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+{% endif %}
