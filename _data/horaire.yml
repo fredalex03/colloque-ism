@@ -1,14 +1,30 @@
-- titre: "Jour 1"
-  titre_en: "Day 1"
-  date: ""
+- titre: Jour 1
+  titre_en: Day 1
+  date: ''
   activites:
-    - heure: "9 h 00"
-      titre: "Accueil"
-      titre_en: "Welcome"
-      personne: ""
-      salle: ""
-    - heure: "9 h 30"
-      titre: "Présentations étudiantes"
-      titre_en: "Student talks"
-      personne: ""
-      salle: ""
+  - heure: 9 h 00
+    titre: Accueil
+    titre_en: Welcome
+    personne: ''
+    salle: ''
+  - heure: 9 h 30
+    titre: Présentations étudiantes
+    titre_en: Student talks
+    personne: ''
+    salle: ''
+  - heure: 10 h 00
+    titre: 'Exemple : géométrie des surfaces'
+    titre_en: 'Example: geometry of surfaces'
+    personne: Personne fictive A
+    affiliation: Université d'exemple
+    salle: Salle 1
+    resume: Résumé fictif. Le théorème de Gauss-Bonnet s'écrit $\int_M K\,dA = 2\pi\chi(M)$.
+    resume_en: Fictitious abstract. The Gauss-Bonnet theorem reads $\int_M K\,dA = 2\pi\chi(M)$.
+  - heure: 10 h 00
+    titre: 'Exemple : marches aléatoires'
+    titre_en: 'Example: random walks'
+    personne: Personne fictive B
+    affiliation: Université d'exemple
+    salle: Salle 2
+    resume: Résumé fictif sur les marches aléatoires.
+    resume_en: Fictitious abstract on random walks.
